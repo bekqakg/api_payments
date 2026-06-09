@@ -1,0 +1,34 @@
+# Название workflow
+name: Stripe API Tests
+
+# Когда запускать
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Что делать
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Шаг 1 — скачать код
+      - uses: actions/checkout@v3
+
+      # Шаг 2 — установить Python
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+
+      # Шаг 3 — установить зависимости
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Шаг 4 — запустить тесты
+      - name: Run tests
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+        run: pytest tests/ -v
