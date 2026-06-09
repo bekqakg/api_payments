@@ -12,3 +12,10 @@ class StripeClient():
             'currency': currency,
             'source': source
         }, )
+
+
+    def create_refund(self, charge_id: str) -> httpx.Response:
+        return self.client.post(
+            '/refunds',
+            data={'charge': charge_id}
+        )
