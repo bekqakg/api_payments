@@ -19,3 +19,15 @@ class StripeClient():
             '/refunds',
             data={'charge': charge_id}
         )
+
+    def create_charge_idempotent(self, amount: int, currency: str, source: str, idempotency_key: str) -> httpx.Response:
+        return self.client.post(
+            '/charges',
+            data={
+                'amount': amount,
+                'currency': currency,
+                'source': source,
+
+            },
+            headers={'Idempotency-key': idempotency_key}
+        )
