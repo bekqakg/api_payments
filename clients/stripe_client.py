@@ -31,3 +31,12 @@ class StripeClient():
             },
             headers={'Idempotency-key': idempotency_key}
         )
+
+    def list_events(self, event_type: str, limit: int = 5 )-> httpx.Response:
+        return self.client.get(
+            '/events',
+            params = {
+                'type': event_type,
+                'limit': limit
+            }
+        )
